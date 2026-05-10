@@ -1,0 +1,29 @@
+name: My First Workflow
+
+on:
+  push:
+
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Print Message
+        run: echo "Hello from GitHub Actions"
+
+      - name: Show Linux Details
+        run: |
+          pwd
+          ls -la
+          whoami
+
+      - name: Run Multiple Commands
+        run: |
+          echo "Current Date:"
+          date
+
+          echo "Disk Usage:"
+          df -h
